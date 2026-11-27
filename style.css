@@ -1,0 +1,137 @@
+/* ClickClack website: a sheet of notepad paper on a wooden desk. */
+:root {
+  --paper: #fbf6e9;
+  --rule: #c9d9ec;
+  --margin: #e0565b;
+  --ink: #2b2a33;
+  --soft: #5d5a66;
+  --red: #c8242d;
+  --red-dark: #9e1a22;
+  --desk: #6b4a32;
+  --desk-dark: #4f3524;
+  --line: 28px;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--desk-dark); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  line-height: var(--line);
+  font-size: 17px;
+  background:
+    repeating-linear-gradient(92deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg, var(--desk), var(--desk-dark));
+  padding: 32px 16px 48px;
+}
+
+.sheet {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 63px, var(--margin) 63px, var(--margin) 65px, transparent 65px),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line));
+  background-position: 0 0, 0 12px;
+  padding: 40px 40px 48px 92px;
+  border-radius: 3px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.3);
+}
+
+/* The staple holding the sheet. */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 30px;
+  width: 30px;
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e9ecef, #9aa1a8);
+  box-shadow: 0 1px 1px rgba(0,0,0,.35);
+  transform: rotate(-38deg);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-bottom: var(--line);
+  font-weight: 600;
+}
+
+nav a { color: var(--soft); text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { color: var(--red); }
+
+a { color: var(--red); }
+a:hover { color: var(--red-dark); }
+
+h1, h2, h3 { line-height: var(--line); margin: var(--line) 0 0; }
+h1 { font-size: 34px; line-height: calc(var(--line) * 2); margin-top: 0; letter-spacing: -.5px; }
+h2 { font-size: 22px; color: var(--red); }
+h3 { font-size: 18px; }
+p, ul, ol { margin: 0 0 var(--line); }
+ul, ol { padding-left: 22px; }
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: var(--line);
+}
+
+.hero img {
+  width: 140px;
+  height: 140px;
+  border-radius: 31px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.25);
+  flex: none;
+}
+
+.tagline { font-size: 20px; color: var(--soft); margin: 0; }
+
+.button {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0 18px;
+  border-radius: 999px;
+  line-height: 40px;
+  box-shadow: 0 3px 0 var(--red-dark);
+}
+.button:hover { color: #fff; background: var(--red-dark); }
+
+.note {
+  background: #fff4a8;
+  padding: var(--line) 22px;
+  margin: 0 0 var(--line);
+  transform: rotate(-.6deg);
+  box-shadow: 0 6px 14px rgba(0,0,0,.15);
+}
+.note p:last-child { margin-bottom: 0; }
+
+.small { font-size: 14px; color: var(--soft); }
+
+footer {
+  margin-top: calc(var(--line) * 2);
+  font-size: 14px;
+  color: var(--soft);
+}
+
+@media (max-width: 560px) {
+  body { padding: 16px 8px 32px; font-size: 16px; }
+  .sheet { padding: 32px 18px 36px 52px; background-image:
+      linear-gradient(90deg, transparent 37px, var(--margin) 37px, var(--margin) 39px, transparent 39px),
+      repeating-linear-gradient(180deg, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); }
+  .sheet::before { left: 10px; width: 24px; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hero img { width: 112px; height: 112px; border-radius: 25px; }
+  h1 { font-size: 28px; }
+}
