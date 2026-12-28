@@ -1,62 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="glass" data-dark="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClickClack: a desk-toy stapler for iPhone and iPad</title>
-<meta name="description" content="ClickClack turns your iPhone or iPad into a desk with a stapler, paper, scissors, tape and pens. Staple, doodle, crumple and fax.">
+<title>ClickClack: Desk Stapler for iPhone and iPad</title>
+<meta name="description" content="Nobody needs a stapler app. I made one anyway. Staple, doodle, cut, tape and crumple on a little desk in your pocket. For iPhone and iPad.">
+<meta name="apple-itunes-app" content="app-id=6843174899">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClickClack: Desk Stapler">
+<meta property="og:description" content="Nobody needs a stapler app. I made one anyway. For iPhone and iPad.">
+<meta property="og:url" content="https://raymondtheiss.github.io/ClickClack/">
+<meta property="og:image" content="https://raymondtheiss.github.io/ClickClack/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://raymondtheiss.github.io/ClickClack/">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="media/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<main class="sheet">
-  <nav>
-    <a href="index.html" aria-current="page">ClickClack</a>
+<div class="wall" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="brand" href="index.html"><img src="media/badge.png" alt="" width="44" height="44">ClickClack</a>
+  <nav aria-label="Site">
     <a href="support.html">Support</a>
     <a href="privacy.html">Privacy</a>
   </nav>
+</header>
 
-  <div class="hero">
-    <img src="icon.png" alt="The ClickClack app icon: a red stapler on notepad paper">
-    <div>
-      <h1>ClickClack</h1>
-      <p class="tagline">A desk-toy stapler for iPhone and iPad.</p>
+<main>
+  <section class="hero">
+    <h1>Nobody needs a stapler app.<br>I made one anyway.</h1>
+
+    <button class="stapler" type="button" aria-label="Press the stapler">
+      <img class="base" alt="" src="media/base-smooth.webp" width="1212" height="487">
+      <svg class="spring" viewBox="0 0 50 70" preserveAspectRatio="none" aria-hidden="true"><path d="M25 70 6 63 44 56 6 49 44 42 6 35 44 28 6 21 44 14 6 7 25 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>
+      <img class="arm" alt="" src="media/arm-smooth.webp" width="1212" height="487">
+    </button>
+    <p class="count" aria-live="polite">Go on, press it.</p>
+
+    <a class="get big" href="https://apps.apple.com/us/app/clickclack-desk-stapler/id6843174899">Download now</a>
+    <p class="under">$1.99 on the App Store, for iPhone and iPad. No ads, no accounts, no in-app purchases.</p>
+  </section>
+
+  <section class="looks panel" aria-labelledby="looks-h">
+    <div class="phone"><img id="shot" src="media/look-glass.webp" alt="A drawing being stapled in ClickClack, in the Glass look" width="640" height="1391"></div>
+    <div class="words">
+      <h2 id="looks-h">Four looks. Try them on this page.</h2>
+      <p id="blurb">Blue sky, bubbles and glossy glass, straight out of the early 2000s.</p>
+      <div class="switch" role="group" aria-label="Look">
+        <button type="button" data-set="glass" aria-pressed="true">Glass</button>
+        <button type="button" data-set="classic" aria-pressed="false">Classic</button>
+        <button type="button" data-set="mhz" aria-pressed="false">90s PC</button>
+        <button type="button" data-set="mono" aria-pressed="false">128K</button>
+      </div>
+      <button class="dark" type="button" aria-pressed="false">Turn off the lights</button>
+      <p>Each look changes the desk, the tools and the games, and each has its own dark mode.</p>
+      <a class="get" href="https://apps.apple.com/us/app/clickclack-desk-stapler/id6843174899">Download now</a>
     </div>
-  </div>
+  </section>
 
-  <p>ClickClack puts a little office desk in your pocket. Take a stapler out of the drawer,
-  line it up over a sheet of paper and press: <em>clack</em>. It goes through every sheet
-  underneath, and you can feel it.</p>
+  <section class="film">
+    <h2>See it in 30 seconds</h2>
+    <video controls playsinline preload="none" poster="media/ad.jpg" width="1280" height="720"><source src="media/ad.mp4" type="video/mp4"></video>
+  </section>
 
-  <h2>On the desk</h2>
-  <ul>
-    <li><strong>Three staplers:</strong> a mini, an office stapler and a heavy-duty one
-      that goes through a stack of 120 sheets.</li>
-    <li><strong>Scissors, tape and a staple remover</strong> to cut, join and take apart
-      what you've made.</li>
-    <li><strong>Pens</strong> to doodle on any sheet, or open a sheet full screen with
-      layers, photos, shapes and type (Apple Pencil works too).</li>
-    <li><strong>Crumple it up</strong> with two fingers and flick it in the bin.</li>
-    <li><strong>A fax machine</strong> to share your sheets or save them to Photos.</li>
-    <li><strong>A bulletin board</strong> to pin up your favorites, with a Home Screen
-      widget.</li>
-    <li><strong>Tactile mode:</strong> one big stapler, all about the feel and the sound.</li>
-  </ul>
-  <p>And a few surprises tucked away in the drawer.</p>
+  <section class="desk panel" aria-labelledby="desk-h">
+    <div>
+      <h2 id="desk-h">A little office desk in your pocket</h2>
+      <ul>
+        <li><strong>Staple</strong> with a mini, an office stapler or a heavy-duty one that goes through 120 sheets.</li>
+        <li><strong>Draw</strong> with pens, an airbrush, layers, shapes and type. Apple Pencil works too.</li>
+        <li><strong>Cut, tape and crumple</strong> paper, then flick it into the bin.</li>
+        <li><strong>Pin up</strong> your best work on five bulletin boards, with a Home Screen widget.</li>
+        <li><strong>Listen</strong> to five original songs while you doodle.</li>
+      </ul>
+    </div>
+    <div class="pages" aria-hidden="true">
+      <img src="media/draw-rocket.webp" alt="" width="460" height="591" loading="lazy">
+      <img src="media/draw-cat.webp" alt="" width="460" height="591" loading="lazy">
+      <img src="media/draw-garden.webp" alt="" width="460" height="591" loading="lazy">
+    </div>
+  </section>
 
-  <h2>Made to feel real</h2>
-  <p>Every sound is made by the app itself, from the clunk of the stapler to the soft jazz
-  that plays while you draw, and the haptics follow every press. There are no ads, no
-  accounts and no in-app purchases, and nothing you make ever leaves your device unless
-  you share it.</p>
+  <section class="games" aria-labelledby="games-h">
+    <h2 id="games-h">Six games hidden in the drawer</h2>
+    <ul class="strip" tabindex="0" aria-label="The six games">
+      <li><div class="phone"><img src="media/game-darts.webp" alt="A dartboard on a cubicle wall" width="480" height="1044" loading="lazy"></div>Office Darts</li>
+      <li><div class="phone"><img src="media/game-mugs.webp" alt="Coffee mugs lined up on a desk" width="480" height="1044" loading="lazy"></div>Mug Toss</li>
+      <li><div class="phone"><img src="media/game-snake.webp" alt="Snake on a glass flip phone" width="480" height="1044" loading="lazy"></div>Snake</li>
+      <li><div class="phone"><img src="media/game-hop.webp" alt="A paper ball hopping through an office" width="480" height="1044" loading="lazy"></div>Paper Hop</li>
+      <li><div class="phone"><img src="media/game-rally.webp" alt="A rally played across a glass desk" width="480" height="1044" loading="lazy"></div>Desk Rally</li>
+      <li><div class="phone"><img src="media/game-smudge.webp" alt="Cleaning smudges off frosted glass" width="480" height="1044" loading="lazy"></div>Smudge Attack</li>
+    </ul>
+  </section>
 
-  <p><a class="button" href="support.html">Help &amp; support</a></p>
-
-  <footer>
-    <p>ClickClack, created by Raymond Theiss. © 2026 Raymond Theiss.<br>
-    <a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a></p>
-  </footer>
+  <section class="last panel">
+    <img src="media/badge.png" alt="" width="132" height="132">
+    <h2>Put a stapler in your pocket</h2>
+    <a class="get big" href="https://apps.apple.com/us/app/clickclack-desk-stapler/id6843174899">Download now</a>
+    <p class="under">$1.99 on the App Store. Needs iOS or iPadOS 27 or later.</p>
+  </section>
 </main>
+
+<footer>
+  <p>ClickClack, created by Raymond Theiss. © 2026 Raymond Theiss.</p>
+  <p><a href="support.html">Support</a> <a href="privacy.html">Privacy policy</a></p>
+</footer>
+
+<div class="dock"><span>ClickClack, $1.99</span><a class="get" href="https://apps.apple.com/us/app/clickclack-desk-stapler/id6843174899">Download now</a></div>
+
+<script src="home.js"></script>
 </body>
 </html>

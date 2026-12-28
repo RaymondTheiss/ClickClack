@@ -1,0 +1,50 @@
+// ClickClack home page: a stapler you can press, and the app's looks on the page itself.
+(function () {
+  var root = document.documentElement, $ = function (s) { return document.querySelector(s); };
+  var dark = { glass: "blackGlass", classic: "leather", mhz: "afterHours", mono: "monoDark" };
+  var names = { glass: "Glass", classic: "Classic", mhz: "90s PC", mono: "128K" };
+  var say = {
+    glass: ["Blue sky, bubbles and glossy glass, straight out of the early 2000s.", "Black glass, with green light rolling through it."],
+    classic: ["A wooden desk and a leather mat. The one that started it all.", "Black leather and dark wood, for working late."],
+    mhz: ["Grey windows, chunky buttons and all the megahertz you could want.", "The same PC after hours, when everyone has gone home."],
+    mono: ["Black, white and one red stapler, like a computer from the 1980s.", "128K with the lights off."]
+  };
+  function show() {
+    var l = root.dataset.look, d = root.dataset.dark === "yes", k = d ? dark[l] : l;
+    document.querySelectorAll("[data-set]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.set === l); });
+    var s = l === "mhz" || l === "mono" ? l : "smooth";
+    $(".arm").src = "media/arm-" + s + ".webp"; $(".base").src = "media/base-" + s + ".webp";
+    $("#shot").src = "media/look-" + k + ".webp";
+    $("#shot").alt = "A drawing being stapled in ClickClack, in the " + names[l] + (d ? " look with dark mode on" : " look");
+    $("#blurb").textContent = say[l][d ? 1 : 0];
+    $(".dark").setAttribute("aria-pressed", d); $(".dark").textContent = d ? "Turn on the lights" : "Turn off the lights";
+  }
+  document.querySelectorAll("[data-set]").forEach(function (b) {
+    b.addEventListener("click", function () { root.dataset.look = b.dataset.set; show(); });
+  });
+  $(".dark").addEventListener("click", function () { root.dataset.dark = root.dataset.dark === "yes" ? "no" : "yes"; show(); });
+
+  var stapler = $(".stapler"), n = 0, up, clacks = [], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (var i = 0; i < 4; i++) { var a = new Audio("media/clack.mp3"); a.preload = "auto"; clacks.push(a); }
+  var lines = { 1: "1 staple. Satisfying, isn't it?", 10: "10 staples. You get it now.", 25: "25 staples. The real one has better haptics.", 50: "50 staples. Just download it.", 100: "100 staples. We should talk." };
+  stapler.addEventListener("click", function () {
+    var c = clacks[n % 4]; n++;
+    try { c.currentTime = 0; var p = c.play(); if (p) p.catch(function () {}); } catch (e) {}
+    stapler.classList.add("down"); clearTimeout(up); up = setTimeout(function () { stapler.classList.remove("down"); }, 95);
+    $(".count").textContent = lines[n] || n + " staples";
+    if (still || !stapler.animate) return;
+    var f = document.createElement("span"); f.className = "fly"; stapler.appendChild(f);
+    var x = 40 + Math.random() * 130, h = 90 + Math.random() * 90, r = 300 + Math.random() * 500;
+    f.animate([{ transform: "translate(0,0) rotate(0)", easing: "cubic-bezier(.2,.7,.5,1)" }, { transform: "translate(" + x * .5 + "px,-" + h + "px) rotate(" + r * .5 + "deg)", easing: "cubic-bezier(.5,0,.9,.5)" }, { transform: "translate(" + x + "px,260px) rotate(" + r + "deg)", opacity: 0 }], 900).onfinish = function () { f.remove(); };
+  });
+
+  // On phones, a download bar once the big button has scrolled away.
+  if ("IntersectionObserver" in window) {
+    var seen = new Map(), o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      $(".dock").classList.toggle("up", !Array.from(seen.values()).some(Boolean));
+    });
+    document.querySelectorAll(".get.big").forEach(function (b) { o.observe(b); });
+  }
+  show();
+})();
