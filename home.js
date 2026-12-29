@@ -61,7 +61,7 @@
     var near = new IntersectionObserver(function (es) {
       if (!es.some(function (e) { return e.isIntersecting; })) return;
       near.disconnect();
-      Object.keys(dark).forEach(function (l) { ready(["look-" + l, "bg-" + l]); });
+      Object.keys(dark).forEach(function (l) { var k = root.dataset.dark === "yes" ? dark[l] : l; ready(["look-" + k, "bg-" + k]); });
       ready(["arm-mhz", "base-mhz", "arm-mono", "base-mono"]);
     }, { rootMargin: "200px" });
     near.observe($(".switch"));
