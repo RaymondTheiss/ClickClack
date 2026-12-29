@@ -2,7 +2,7 @@
 <html lang="en" data-look="glass" data-dark="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClickClack: Desk Stapler for iPhone and iPad</title>
 <meta name="description" content="Nobody needs a stapler app. I made one anyway. Staple, doodle, cut, tape and crumple on a little desk in your pocket. For iPhone and iPad.">
 <meta name="apple-itunes-app" content="app-id=6843174899">
@@ -18,13 +18,13 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="media/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=3">
 </head>
 <body>
 <div class="wall" aria-hidden="true"></div>
 
 <header class="bar">
-  <a class="brand" href="index.html"><img src="media/badge.png" alt="" width="44" height="44">ClickClack</a>
+  <a class="brand" href="index.html"><img src="media/badge.webp" alt="" width="44" height="44">ClickClack</a>
   <nav aria-label="Site">
     <a href="support.html">Support</a>
     <a href="privacy.html">Privacy</a>
@@ -36,18 +36,18 @@
     <h1>Nobody needs a stapler app.<br>I made one anyway.</h1>
 
     <button class="stapler" type="button" aria-label="Press the stapler">
-      <img class="base" alt="" src="media/base-smooth.webp" width="1212" height="487">
+      <img class="base" alt="" src="media/base-smooth.webp" fetchpriority="high" width="1212" height="487">
       <svg class="spring" viewBox="0 0 50 70" preserveAspectRatio="none" aria-hidden="true"><path d="M25 70 6 63 44 56 6 49 44 42 6 35 44 28 6 21 44 14 6 7 25 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>
-      <img class="arm" alt="" src="media/arm-smooth.webp" width="1212" height="487">
+      <img class="arm" alt="" src="media/arm-smooth.webp" fetchpriority="high" width="1212" height="487">
     </button>
     <p class="count" aria-live="polite">Go on, press it.</p>
 
     <a class="get big" href="https://apps.apple.com/us/app/clickclack-desk-stapler/id6843174899">Download now</a>
-    <p class="under">$1.99 on the App Store, for iPhone and iPad. No ads, no accounts, no in-app purchases.</p>
+    <p class="under">$1.99 on the App Store, for iPhone and iPad. No ads, no accounts, no in-app purchases. <a href="#mac">Coming soon to the Mac, too.</a></p>
   </section>
 
   <section class="looks panel" aria-labelledby="looks-h">
-    <div class="phone"><img id="shot" src="media/look-glass.webp" alt="A drawing being stapled in ClickClack, in the Glass look" width="640" height="1391"></div>
+    <div class="phone"><img id="shot" src="media/look-glass.webp" alt="A drawing being stapled in ClickClack, in the Glass look" width="640" height="1391" loading="lazy" decoding="async"></div>
     <div class="words">
       <h2 id="looks-h">Four looks. Try them on this page.</h2>
       <p id="blurb">Blue sky, bubbles and glossy glass, straight out of the early 2000s.</p>
@@ -66,6 +66,14 @@
   <section class="film">
     <h2>See it in 30 seconds</h2>
     <video controls playsinline preload="none" poster="media/ad.jpg" width="1280" height="720"><source src="media/ad.mp4" type="video/mp4"></video>
+  </section>
+
+  <section class="mac panel" id="mac" aria-labelledby="mac-h">
+    <img id="macshot" src="media/mac-glass.webp" alt="ClickClack filling a Mac screen, with a drawing on the desk" width="960" height="600" loading="lazy" decoding="async">
+    <div>
+      <h2 id="mac-h">Coming soon to the Mac</h2>
+      <p>Your pointer becomes the stapler, and a right-click brings up every tool. It will be included with your purchase, so one purchase will cover your iPhone, iPad and Mac.</p>
+    </div>
   </section>
 
   <section class="desk panel" aria-labelledby="desk-h">
@@ -99,7 +107,7 @@
   </section>
 
   <section class="last panel">
-    <img src="media/badge.png" alt="" width="132" height="132">
+    <img src="media/badge.webp" alt="" width="132" height="132" loading="lazy">
     <h2>Put a stapler in your pocket</h2>
     <a class="get big" href="https://apps.apple.com/us/app/clickclack-desk-stapler/id6843174899">Download now</a>
     <p class="under">$1.99 on the App Store. Needs iOS or iPadOS 27 or later.</p>
@@ -113,6 +121,6 @@
 
 <div class="dock"><span>ClickClack, $1.99</span><a class="get" href="https://apps.apple.com/us/app/clickclack-desk-stapler/id6843174899">Download now</a></div>
 
-<script src="home.js"></script>
+<script src="home.js?v=3"></script>
 </body>
 </html>
